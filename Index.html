@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oakland</title>
+  <style>.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
+.card { background: #2a1f5c; padding: 16px; border-radius: 12px; }
+.card h2 { margin: 0 0 6px; color: #ffab93; }
+a { color: #ff7a59; }
+  body { background: #120d24; color: #cf1616; font-family: sans-serif; padding: 20px; }
+  h1 { color: #45c800; }
+  </style>
+</head>
+<body>
+  <h1>Anthony's Patterns</h1>
+<p>Sun gazer you are.</p>
+
+<div class="cards" id="cards"></div>
+
+<a href="https://claude.ai">Visit a link</a>
+  <p id="count">The sun has been clicked 0 times.</p>
+<button id="sunBtn">☀ Click the sun</button>
+
+<script>
+  const topics = [
+  { title: "Sky", text: "Eclipses, halos, the analemma." },
+  { title: "History", text: "Rome, Persia, empires repeating." },
+  { title: "Words", text: "Etymology: coincidence, conspiracy, theory." },
+  { title: "Sungazing", text: "Tonatiuh, Black Sun." },
+  { title: "Demigod", text: "Anthony." },
+  { title: "Micte", text: "Santa Muerte."}
+];
+
+const box = document.getElementById("cards");
+for (const t of topics) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = "<h2>" + t.title + "</h2><p>" + t.text + "</p>";
+  box.appendChild(card);
+}
+  let clicks = 0;
+  const btn = document.getElementById("sunBtn");
+  const text = document.getElementById("count");
+
+  btn.addEventListener("click", function () {
+    clicks = clicks + 1;
+    text.textContent = "The sun has been clicked " + clicks + " times.";
+        if (clicks % 13 === 0) {
+      document.body.style.background = "#e0ff37";
+    } else if (clicks % 8 === 0) {
+      document.body.style.background = "#3300e8";
+    } else {
+      document.body.style.background = "#120d24";
+        }
+  });
+</script>
+</body>
+</html>
